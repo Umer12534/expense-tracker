@@ -1,0 +1,34 @@
+import { useQuery } from "@tanstack/react-query";
+import { getSummary } from "../api/totals";
+import SummaryCards from "../components/SummaryCards";
+import BudgetBar from "../components/BudgetBar";
+import Spinner from "../components/Spinner";
+import { getErrorMessage } from "../utils/getErrorMessage";
+
+export default function Dashboard() {
+    const { data, isLoading, isError, error, refetch } = useQuery({
+        queryKey: ["summary"],
+        queryFn: getSummary,
+    });
+
+    if (isLoading) return <Spinner />;
+
+    if (isError) {
+        return (
+        <div className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">
+            {getErrorMessage(error)}{" "}
+            <button onClick={() => refetch()} className="underline">
+            Try again
+            </button>
+        </div>
+        );
+    }
+
+    return (
+        <div className="space-y-4">
+        <h1 className="text-xl font-semibold text-slate-900">Dashboard</h1>
+        <SummaryCards summary={data} />
+        <BudgetBar budget={data.budget} />
+        </div>
+    );
+    }
