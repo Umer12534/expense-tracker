@@ -4,6 +4,7 @@ import SummaryCards from "../components/SummaryCards";
 import BudgetBar from "../components/BudgetBar";
 import Spinner from "../components/Spinner";
 import { getErrorMessage } from "../utils/getErrorMessage";
+import { Link } from "react-router-dom";
 
 export default function Dashboard() {
     const { data, isLoading, isError, error, refetch } = useQuery({
@@ -26,7 +27,15 @@ export default function Dashboard() {
 
     return (
         <div className="space-y-4">
-        <h1 className="text-xl font-semibold text-slate-900">Dashboard</h1>
+        <div className="flex items-center justify-between">
+            <h1 className="text-xl font-semibold text-slate-900">Dashboard</h1>
+            <Link
+                to="/add"
+                className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+            >
+                Add expense
+            </Link>
+            </div>
         <SummaryCards summary={data} />
         <BudgetBar budget={data.budget} />
         </div>

@@ -19,6 +19,12 @@ export default function Navbar() {
                 <NavLink to="/" end className={linkClass}>
                     Dashboard
                 </NavLink>
+                <NavLink to="/add" className={linkClass}>
+                    Add
+                </NavLink>
+                <NavLink to="/expenses" className={linkClass}>
+                    Expenses
+                </NavLink>
                 <NavLink to="/change-password" className={linkClass}>
                     Password
                 </NavLink>

@@ -6,6 +6,8 @@ import Layout from "./components/Layout";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import ChangePassword from "./pages/ChangePassword";
+import AddExpense from "./pages/AddExpense";
+import Expenses from "./pages/Expenses";
 
 export default function App() {
   return (
@@ -22,6 +24,8 @@ export default function App() {
             <Route element={<Layout />}>
               <Route path="/" element={<Dashboard />} />
               <Route path="/change-password" element={<ChangePassword />} />
+              <Route path="/add" element={<AddExpense />} />
+              <Route path="/expenses" element={<Expenses />} />
             </Route>
           </Route>
 
