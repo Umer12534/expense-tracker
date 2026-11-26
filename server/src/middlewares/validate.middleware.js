@@ -1,7 +1,7 @@
 import { ApiError } from "../utils/ApiError.js";
 
-export const validate = (schema) => (req, res, next) => {
-    const result = schema.safeParse(req.body);
+export const validate = (schema, source = "body") => (req, res, next) => {
+    const result = schema.safeParse(req[source]);
     if (!result.success) {
         const errors = result.error.issues.map((i) => ({
             field: i.path.join("."),
@@ -9,6 +9,9 @@ export const validate = (schema) => (req, res, next) => {
         }));
         throw new ApiError(400, "Validation failed", errors);
     }
-    req.body = result.data; // only the fields in the schema survive
+
+    if (source === "query") req.validatedQuery = result.data; // Express 5: req.query is read-only
+    else req[source] = result.data; // only the fields in the schema survive
+
     next();
 };

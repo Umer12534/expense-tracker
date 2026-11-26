@@ -6,6 +6,7 @@ import { sanitize } from "./middlewares/sanitize.middleware.js";
 import authRouter from "./routes/auth.routes.js";
 import adminRouter from "./routes/admin.routes.js";
 import itemRouter from "./routes/item.routes.js";
+import expenseRouter from "./routes/expense.routes.js";
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.get("/api/v1/health", (req, res) => {
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/admin", adminRouter);
 app.use("/api/v1/items", itemRouter);
+app.use("/api/v1/expenses", expenseRouter);
 
 // error handler (must be after the routes)
 app.use((err, req, res, next) => {
