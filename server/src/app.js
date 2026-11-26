@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import { sanitize } from "./middlewares/sanitize.middleware.js";
 import authRouter from "./routes/auth.routes.js";
 import adminRouter from "./routes/admin.routes.js";
+import itemRouter from "./routes/item.routes.js";
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.get("/api/v1/health", (req, res) => {
 // routes
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/admin", adminRouter);
+app.use("/api/v1/items", itemRouter);
 
 // error handler (must be after the routes)
 app.use((err, req, res, next) => {
