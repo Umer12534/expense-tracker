@@ -7,6 +7,7 @@ import authRouter from "./routes/auth.routes.js";
 import adminRouter from "./routes/admin.routes.js";
 import itemRouter from "./routes/item.routes.js";
 import expenseRouter from "./routes/expense.routes.js";
+import totalsRouter from "./routes/totals.routes.js";
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/admin", adminRouter);
 app.use("/api/v1/items", itemRouter);
 app.use("/api/v1/expenses", expenseRouter);
+app.use("/api/v1/totals", totalsRouter);
 
 // error handler (must be after the routes)
 app.use((err, req, res, next) => {

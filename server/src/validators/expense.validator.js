@@ -3,9 +3,9 @@ import { CATEGORIES } from "../constants.js";
 import { toPaisa } from "../utils/money.js";
 import { isRealDate } from "../utils/date.js";
 
-const objectId = z.string().regex(/^[a-f\d]{24}$/i, "Invalid id");
+export const objectId = z.string().regex(/^[a-f\d]{24}$/i, "Invalid id");
 
-const dateString = z
+export const dateString = z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD")
     .refine(isRealDate, "Not a real date");
