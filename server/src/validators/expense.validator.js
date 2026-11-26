@@ -11,7 +11,7 @@ export const dateString = z
     .refine(isRealDate, "Not a real date");
 
 // accepts 150, 150.5, "150.50"; rejects 0, negative, text, 3+ decimals, above 9,999,999.99
-const amount = z
+export const amount = z
     .union([z.string(), z.number()])
     .transform((v) => String(v).trim())
     .pipe(

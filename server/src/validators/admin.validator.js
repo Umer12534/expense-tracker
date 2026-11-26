@@ -1,3 +1,4 @@
+import { amount } from "./expense.validator.js";
 import { z } from "zod";
 import { email, password } from "./auth.validator.js";
 
@@ -16,3 +17,8 @@ export const updateUserSchema = z
     .refine((d) => d.isActive !== undefined || d.newPassword !== undefined, {
         message: "Nothing to update",
     });
+
+// rupees in, paisa out; null removes the budget
+export const budgetSchema = z.object({
+    budget: amount.nullable(),
+});
