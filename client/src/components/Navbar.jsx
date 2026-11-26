@@ -25,6 +25,9 @@ export default function Navbar() {
                 <NavLink to="/expenses" className={linkClass}>
                     Expenses
                 </NavLink>
+                <NavLink to="/reports" className={linkClass}>
+                    Reports
+                </NavLink>
                 <NavLink to="/change-password" className={linkClass}>
                     Password
                 </NavLink>

@@ -53,14 +53,15 @@ export default function ExpenseForm({ expense = null, onDone }) {
             ? updateExpense({ id: expense._id, ...values })
             : createExpense({ ...values, note: values.note || undefined }),
         onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ["expenses"] });
-        queryClient.invalidateQueries({ queryKey: ["summary"] });
-        if (isEdit) {
-            onDone?.();
-        } else {
-            reset({ amount: "", itemId: "", expenseDate: todayString(), note: "" });
-            setSaved(true);
-        }
+            queryClient.invalidateQueries({ queryKey: ["expenses"] });
+            queryClient.invalidateQueries({ queryKey: ["summary"] });
+            queryClient.invalidateQueries({ queryKey: ["totals"] });
+            if (isEdit) {
+                onDone?.();
+            } else {
+                reset({ amount: "", itemId: "", expenseDate: todayString(), note: "" });
+                setSaved(true);
+            }
         },
         onError: (error) => setServerError(getErrorMessage(error)),
     });

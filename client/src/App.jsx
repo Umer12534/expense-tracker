@@ -8,6 +8,7 @@ import Dashboard from "./pages/Dashboard";
 import ChangePassword from "./pages/ChangePassword";
 import AddExpense from "./pages/AddExpense";
 import Expenses from "./pages/Expenses";
+import Reports from "./pages/Reports";
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
               <Route path="/change-password" element={<ChangePassword />} />
               <Route path="/add" element={<AddExpense />} />
               <Route path="/expenses" element={<Expenses />} />
+              <Route path="/reports" element={<Reports />} />
             </Route>
           </Route>
 

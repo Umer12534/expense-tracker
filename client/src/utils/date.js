@@ -15,3 +15,19 @@ export const formatDate = (text) =>
         year: "numeric",
         timeZone: "UTC",
     });
+
+    // "2026-11-26" -> "26 Nov"
+export const formatShort = (text) =>
+    new Date(`${text}T00:00:00Z`).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        timeZone: "UTC",
+    });
+
+// "2026-11-01" -> "Nov 2026"
+export const formatMonth = (text) =>
+    new Date(`${text}T00:00:00Z`).toLocaleDateString("en-GB", {
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+    });
