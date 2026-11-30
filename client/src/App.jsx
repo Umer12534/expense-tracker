@@ -9,6 +9,9 @@ import ChangePassword from "./pages/ChangePassword";
 import AddExpense from "./pages/AddExpense";
 import Expenses from "./pages/Expenses";
 import Reports from "./pages/Reports";
+import AdminRoute from "./routes/AdminRoute";
+import Admin from "./pages/Admin";
+
 
 export default function App() {
   return (
@@ -28,6 +31,9 @@ export default function App() {
               <Route path="/add" element={<AddExpense />} />
               <Route path="/expenses" element={<Expenses />} />
               <Route path="/reports" element={<Reports />} />
+              <Route element={<AdminRoute />}>
+                <Route path="/admin" element={<Admin />} />
+              </Route>
             </Route>
           </Route>
 

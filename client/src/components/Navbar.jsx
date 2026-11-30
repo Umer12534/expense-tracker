@@ -7,7 +7,7 @@ const linkClass = ({ isActive }) =>
     }`;
 
 export default function Navbar() {
-    const { user, logout } = useAuth();
+    const { user, logout, isAdmin } = useAuth();
 
     return (
         <header className="border-b border-slate-200 bg-white">
@@ -28,6 +28,11 @@ export default function Navbar() {
                 <NavLink to="/reports" className={linkClass}>
                     Reports
                 </NavLink>
+                {isAdmin && (
+                <NavLink to="/admin" className={linkClass}>
+                    Admin
+                </NavLink>
+                )}
                 <NavLink to="/change-password" className={linkClass}>
                     Password
                 </NavLink>
