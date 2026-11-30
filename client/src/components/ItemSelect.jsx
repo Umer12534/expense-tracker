@@ -42,6 +42,10 @@ export default function ItemSelect({ value, onChange, fallback }) {
     };
 
     const addNew = async () => {
+        if (!typed || typed.length > 60) {
+        setAddError("Enter an item name between 1 and 60 characters.");
+        return;
+        }
         setAdding(true);
         setAddError("");
         try {
@@ -67,6 +71,9 @@ export default function ItemSelect({ value, onChange, fallback }) {
             type="text"
             className={inputClass}
             placeholder={isLoading ? "Loading items..." : "Search or add an item"}
+            aria-label="Search or add an item"
+            aria-expanded={open}
+            aria-invalid={Boolean(addError)}
             value={open ? query : selected?.name ?? ""}
             onFocus={() => {
             setOpen(true);
@@ -121,6 +128,9 @@ export default function ItemSelect({ value, onChange, fallback }) {
                     {adding ? "Adding..." : "Add"}
                     </button>
                 </div>
+                {typed.length > 60 && (
+                    <p className="mt-2 text-xs text-red-600">Item names can be at most 60 characters.</p>
+                )}
                 {addError && <p className="mt-2 text-xs text-red-600">{addError}</p>}
                 </div>
             )}

@@ -33,6 +33,18 @@ export default function AdminItems() {
 
   const save = (patch) => {
     setError("");
+    if (patch.name !== undefined) {
+      const name = patch.name.trim();
+      if (!name) {
+        setError("Item name is required.");
+        return;
+      }
+      if (name.length > 60) {
+        setError("Item name can be at most 60 characters.");
+        return;
+      }
+      patch = { ...patch, name };
+    }
     mutation.mutate(patch);
   };
 
@@ -69,19 +81,21 @@ export default function AdminItems() {
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
                     className={`${inputClass} flex-1`}
+                    aria-label={`Rename ${item.name}`}
+                    aria-invalid={!draft.trim() || draft.trim().length > 60}
                     maxLength={60}
                     autoFocus
                   />
                   <button
                     onClick={() => save({ id: item._id, name: draft })}
-                    disabled={mutation.isPending || !draft.trim()}
-                    className="rounded-md bg-slate-900 px-3 py-1.5 text-sm text-white disabled:opacity-60"
+                    disabled={mutation.isPending || !draft.trim() || draft.trim().length > 60}
+                    className="rounded-md bg-slate-900 px-3 py-1.5 text-sm text-white hover:bg-slate-800 disabled:opacity-60"
                   >
                     Save
                   </button>
                   <button
                     onClick={() => setEditingId(null)}
-                    className="rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-700"
+                    className="rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50"
                   >
                     Cancel
                   </button>

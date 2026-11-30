@@ -11,10 +11,10 @@ export default function Pagination({ pagination, onPage }) {
             Page {page} of {totalPages} · {total} {total === 1 ? "entry" : "entries"}
         </p>
         <div className="flex gap-2">
-            <button className={btn} disabled={page <= 1} onClick={() => onPage(page - 1)}>
+            <button type="button" className={btn} disabled={page <= 1} onClick={() => onPage(page - 1)}>
             Previous
             </button>
-            <button className={btn} disabled={page >= totalPages} onClick={() => onPage(page + 1)}>
+            <button type="button" className={btn} disabled={page >= totalPages} onClick={() => onPage(page + 1)}>
             Next
             </button>
         </div>

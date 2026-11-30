@@ -1,7 +1,7 @@
 import { formatRs } from "../utils/money";
 
 export default function BudgetBar({ budget }) {
-    if (budget.budget === null) {
+    if (!budget || budget.budget === null) {
         return (
         <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-500 shadow-sm">
             No monthly budget set.
@@ -9,20 +9,28 @@ export default function BudgetBar({ budget }) {
         );
     }
 
-    const width = Math.min(budget.percent, 100);
+    const percent = Number.isFinite(Number(budget.percent)) ? Number(budget.percent) : 0;
+    const width = Math.min(Math.max(percent, 0), 100);
 
     return (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
         <div className="flex items-baseline justify-between">
             <p className="text-sm text-slate-500">Monthly budget</p>
             <p className={`text-sm font-medium ${budget.exceeded ? "text-red-600" : "text-slate-700"}`}>
-            {budget.percent}%
+            {percent}%
             </p>
         </div>
 
-        <div className="mt-2 h-3 overflow-hidden rounded-full bg-slate-100">
+        <div
+            className="mt-2 h-3 overflow-hidden rounded-full bg-slate-100"
+            role="progressbar"
+            aria-label="Monthly budget usage"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow={percent}
+        >
             <div
-            className={`h-full rounded-full ${budget.exceeded ? "bg-red-500" : "bg-emerald-500"}`}
+            className={`h-full rounded-full transition-[width] duration-500 ease-out ${budget.exceeded ? "bg-red-500" : "bg-emerald-500"}`}
             style={{ width: `${width}%` }}
             />
         </div>

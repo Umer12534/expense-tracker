@@ -30,7 +30,10 @@ export default function Reports() {
     const { data, isLoading, isError, error } = useQuery({
         queryKey: ["totals", unit, from, to],
         queryFn: () => getTotals(unit, { from, to }),
+        enabled: !from || !to || from <= to,
     });
+
+    const rangeError = from && to && from > to;
 
     // the default range is different for each unit, so reset it when switching
     const changeUnit = (next) => {
@@ -83,7 +86,14 @@ export default function Reports() {
             />
             </label>
 
+            {rangeError && (
+            <p className="basis-full text-xs text-red-600" role="alert">
+                The start date must be before the end date.
+            </p>
+            )}
+
             <button
+            type="button"
             onClick={() => {
                 setFrom("");
                 setTo("");

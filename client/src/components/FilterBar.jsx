@@ -6,6 +6,7 @@ const inputClass =
 
 export default function FilterBar({ filters, search, onSearch, onChange, onClear, users, items }) {
     const set = (key) => (e) => onChange({ [key]: e.target.value });
+    const rangeError = filters.from && filters.to && filters.from > filters.to;
 
     return (
         <div className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
@@ -15,6 +16,7 @@ export default function FilterBar({ filters, search, onSearch, onChange, onClear
             value={search}
             onChange={(e) => onSearch(e.target.value)}
             className={inputClass}
+            aria-label="Search expenses by item"
         />
 
         <select value={filters.userId} onChange={set("userId")} className={inputClass}>
@@ -64,6 +66,12 @@ export default function FilterBar({ filters, search, onSearch, onChange, onClear
             className={`${inputClass} mt-1`}
             />
         </label>
+
+        {rangeError && (
+            <p className="sm:col-span-2 text-xs text-red-600" role="alert">
+            The start date must be before the end date.
+            </p>
+        )}
 
         <div className="flex items-end sm:col-span-2">
             <button

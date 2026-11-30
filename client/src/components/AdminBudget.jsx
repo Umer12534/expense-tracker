@@ -77,6 +77,8 @@ export default function AdminBudget() {
           placeholder="e.g. 50000"
           value={value}
           onChange={(e) => setValue(e.target.value)}
+          aria-invalid={message.type === "error"}
+          maxLength={10}
           className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-500"
         />
         <div className="flex gap-2">

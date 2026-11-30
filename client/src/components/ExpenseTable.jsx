@@ -5,13 +5,13 @@ function Actions({ expense, onEdit, onDelete, disabled }) {
     if (!expense.canEdit) return null;
     return (
         <div className="flex gap-3 text-sm">
-        <button onClick={() => onEdit(expense)} className="text-slate-700 underline">
+        <button onClick={() => onEdit(expense)} className="text-slate-700 underline hover:text-slate-950">
             Edit
         </button>
         <button
             onClick={() => onDelete(expense)}
             disabled={disabled}
-            className="text-red-600 underline disabled:opacity-50"
+            className="text-red-600 underline hover:text-red-800 disabled:opacity-50"
         >
             Delete
         </button>
