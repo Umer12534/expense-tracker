@@ -7,10 +7,12 @@ import {
     changeOwnPassword,
 } from "../services/auth.service.js";
 
+const isProd = process.env.NODE_ENV === "production";
+
 const cookieOptions = {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    secure: isProd,
+    sameSite: isProd ? "none" : "lax",
 };
 // the cookie lives longer than the token; the token's own expiry decides
 const COOKIE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
