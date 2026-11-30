@@ -12,6 +12,7 @@ import Pagination from "../components/Pagination";
 import Spinner from "../components/Spinner";
 import { formatRs } from "../utils/money";
 import { getErrorMessage } from "../utils/getErrorMessage";
+import { useToast } from "../context/ToastContext";
 
 const EMPTY = { userId: "", itemId: "", category: "", from: "", to: "", search: "", page: 1, limit: 20 };
 
@@ -22,6 +23,7 @@ export default function Expenses() {
     const [editing, setEditing] = useState(null);
     const [actionError, setActionError] = useState("");
     const [exporting, setExporting] = useState(false);
+    const toast = useToast();
 
     // wait until the user stops typing before searching
     useEffect(() => {
@@ -49,8 +51,9 @@ export default function Expenses() {
     const remove = useMutation({
         mutationFn: deleteExpense,
         onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ["expenses"] });
-        queryClient.invalidateQueries({ queryKey: ["summary"] });
+            queryClient.invalidateQueries({ queryKey: ["expenses"] });
+            queryClient.invalidateQueries({ queryKey: ["summary"] });
+            toast.success("Expense deleted");
         },
         onError: (err) => setActionError(getErrorMessage(err)),
     });

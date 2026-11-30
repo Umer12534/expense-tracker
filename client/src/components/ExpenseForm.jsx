@@ -7,6 +7,7 @@ import { createExpense, updateExpense } from "../api/expenses";
 import { todayString } from "../utils/date";
 import { getErrorMessage } from "../utils/getErrorMessage";
 import ItemSelect from "./ItemSelect";
+import { useToast } from "../context/ToastContext";
 
 const schema = z.object({
     amount: z
@@ -29,7 +30,7 @@ export default function ExpenseForm({ expense = null, onDone }) {
     const isEdit = Boolean(expense);
     const queryClient = useQueryClient();
     const [serverError, setServerError] = useState("");
-    const [saved, setSaved] = useState(false);
+    const toast = useToast();
 
     const {
         register,
@@ -56,11 +57,12 @@ export default function ExpenseForm({ expense = null, onDone }) {
             queryClient.invalidateQueries({ queryKey: ["expenses"] });
             queryClient.invalidateQueries({ queryKey: ["summary"] });
             queryClient.invalidateQueries({ queryKey: ["totals"] });
+            toast.success(isEdit ? "Expense updated" : "Expense added");
             if (isEdit) {
                 onDone?.();
             } else {
                 reset({ amount: "", itemId: "", expenseDate: todayString(), note: "" });
-                setSaved(true);
+
             }
         },
         onError: (error) => setServerError(getErrorMessage(error)),
@@ -68,7 +70,7 @@ export default function ExpenseForm({ expense = null, onDone }) {
 
     const onSubmit = (values) => {
         setServerError("");
-        setSaved(false);
+        
         mutation.mutate(values);
     };
 
@@ -77,11 +79,7 @@ export default function ExpenseForm({ expense = null, onDone }) {
         {serverError && (
             <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{serverError}</p>
         )}
-        {saved && (
-            <p className="rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
-            Expense saved.
-            </p>
-        )}
+        
 
         <div>
             <label className="mb-1 block text-sm text-slate-600" htmlFor="amount">
