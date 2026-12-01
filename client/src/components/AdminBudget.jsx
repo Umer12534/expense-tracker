@@ -48,17 +48,17 @@ export default function AdminBudget() {
   const current = data?.budget.budget;
 
   return (
-    <div className="max-w-md space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="w-full max-w-xl space-y-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:rounded-xl sm:p-6">
       <div>
         <p className="text-sm text-slate-500">Current monthly budget</p>
-        <p className="text-2xl font-semibold text-slate-900">
+        <p className="break-words text-2xl font-semibold text-slate-900 sm:text-3xl">
           {current === null ? "Not set" : formatRs(current)}
         </p>
       </div>
 
       {message.text && (
         <p
-          className={`rounded-md px-3 py-2 text-sm ${
+          className={`break-words rounded-md px-3 py-2 text-sm ${
             message.type === "ok" ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"
           }`}
         >
@@ -79,13 +79,13 @@ export default function AdminBudget() {
           onChange={(e) => setValue(e.target.value)}
           aria-invalid={message.type === "error"}
           maxLength={10}
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-500"
+          className="w-full rounded-md border border-slate-300 px-3 py-2.5 text-base outline-none focus:border-slate-500 sm:text-sm"
         />
-        <div className="flex gap-2">
+        <div className="flex flex-col gap-2 sm:flex-row">
           <button
             type="submit"
             disabled={mutation.isPending}
-            className="flex-1 rounded-md bg-slate-900 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+            className="min-h-11 flex-1 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
           >
             {mutation.isPending ? "Saving..." : "Save budget"}
           </button>
@@ -94,7 +94,7 @@ export default function AdminBudget() {
               type="button"
               onClick={remove}
               disabled={mutation.isPending}
-              className="rounded-md border border-slate-300 px-4 py-2 text-sm text-red-600 hover:bg-slate-50 disabled:opacity-60"
+              className="min-h-11 w-full rounded-md border border-slate-300 px-4 py-2 text-sm text-red-600 hover:bg-slate-50 disabled:opacity-60 sm:w-auto"
             >
               Remove
             </button>
