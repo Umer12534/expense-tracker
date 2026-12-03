@@ -104,7 +104,7 @@ export default function Expenses() {
             </button>
             <Link
                 to="/add"
-                className="hidden items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 active:scale-95 sm:flex"
+                className="hidden items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 sm:flex"
             >
                 <Plus size={16} /> Add expense
             </Link>
@@ -156,7 +156,7 @@ export default function Expenses() {
         <Link
             to="/add"
             aria-label="Add expense"
-            className="fixed bottom-5 right-5 z-20 rounded-full bg-emerald-600 p-4 text-white shadow-lg transition hover:bg-emerald-700 active:scale-90 sm:hidden"
+            className="fixed bottom-5 right-5 z-20 rounded-full bg-emerald-600 p-4 text-white shadow-lg transition hover:bg-emerald-700 sm:hidden"
         >
             <Plus size={24} />
         </Link>

@@ -198,7 +198,7 @@ export default function Login() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white shadow-sm shadow-emerald-600/30 transition hover:bg-emerald-700 hover:shadow-md active:scale-[0.98] disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white shadow-sm shadow-emerald-600/30 transition hover:bg-emerald-700 hover:shadow-md disabled:opacity-60"
           >
             {isSubmitting ? (
               <Loader2 size={16} className="animate-spin" />
@@ -214,12 +214,12 @@ export default function Login() {
 
           <Link
             to="/signup"
-            className="group flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white py-3 text-sm font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-700 active:scale-[0.98]"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white py-3 text-sm font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-700"
           >
             Create a group
             <ArrowRight
               size={16}
-              className="transition group-hover:translate-x-1"
+              className="transition"
             />
           </Link>
         </form>

@@ -59,7 +59,7 @@ export default function Dashboard() {
             </button>
             <Link
                 to="/add"
-                className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 active:scale-95"
+                className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
             >
                 <Plus size={16} /> Add expense
             </Link>

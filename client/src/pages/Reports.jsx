@@ -143,7 +143,7 @@ export default function Reports() {
                 setFrom(f);
                 setTo(t);
               }}
-              className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 transition hover:bg-emerald-100 active:scale-95"
+              className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 transition hover:bg-emerald-100"
             >
               {label}
             </button>
