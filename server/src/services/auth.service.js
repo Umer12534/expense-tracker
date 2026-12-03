@@ -1,6 +1,7 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { User } from "../models/user.model.js";
+import { Group } from "../models/group.model.js";
 import { ApiError } from "../utils/ApiError.js";
 
 export const loginUser = async ({ email, password }) => {
@@ -17,6 +18,32 @@ export const loginUser = async ({ email, password }) => {
     await user.save({ validateBeforeSave: false });
 
     return { user, accessToken, refreshToken };
+};
+
+export const signupUser = async ({ name, groupName, email, password }) => {
+    const existingUser = await User.exists({ email });
+    if (existingUser) throw new ApiError(409, "Email already in use");
+
+    const group = await Group.create({ name: groupName });
+    try {
+        const user = await User.create({
+            groupId: group._id,
+            name,
+            email,
+            passwordHash: await bcrypt.hash(password, 12),
+            role: "admin",
+        });
+
+        const accessToken = user.generateAccessToken();
+        const refreshToken = user.generateRefreshToken();
+        user.refreshToken = refreshToken;
+        await user.save({ validateBeforeSave: false });
+        return { user, accessToken, refreshToken };
+    } catch (error) {
+        await Group.deleteOne({ _id: group._id });
+        if (error.code === 11000) throw new ApiError(409, "Email already in use");
+        throw error;
+    }
 };
 
 export const refreshSession = async (incomingToken) => {

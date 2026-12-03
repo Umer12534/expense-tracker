@@ -5,6 +5,7 @@ import {
     refreshSession,
     logoutUser,
     changeOwnPassword,
+    signupUser,
 } from "../services/auth.service.js";
 
 const isProd = process.env.NODE_ENV === "production";
@@ -24,6 +25,15 @@ export const login = asyncHandler(async (req, res) => {
         .cookie("accessToken", accessToken, { ...cookieOptions, maxAge: COOKIE_MAX_AGE })
         .cookie("refreshToken", refreshToken, { ...cookieOptions, maxAge: COOKIE_MAX_AGE })
         .json(new ApiResponse(200, { user }, "Logged in"));
+});
+
+export const signup = asyncHandler(async (req, res) => {
+    const { user, accessToken, refreshToken } = await signupUser(req.body);
+    res
+        .status(201)
+        .cookie("accessToken", accessToken, { ...cookieOptions, maxAge: COOKIE_MAX_AGE })
+        .cookie("refreshToken", refreshToken, { ...cookieOptions, maxAge: COOKIE_MAX_AGE })
+        .json(new ApiResponse(201, { user }, "Account created"));
 });
 
 export const refreshToken = asyncHandler(async (req, res) => {

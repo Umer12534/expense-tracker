@@ -13,4 +13,11 @@ export const changePasswordSchema = z.object({
     newPassword: password,
 });
 
+export const signupSchema = z.object({
+    name: z.string().trim().min(2, "Enter your name").max(60),
+    groupName: z.string().trim().min(2, "Enter a group name").max(60),
+    email,
+    password,
+});
+
 export { email };
