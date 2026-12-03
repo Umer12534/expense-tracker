@@ -217,10 +217,7 @@ export default function Login() {
             className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white py-3 text-sm font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-700"
           >
             Create a group
-            <ArrowRight
-              size={16}
-              className="transition"
-            />
+            <ArrowRight size={16} className="transition" />
           </Link>
         </form>
       </main>
