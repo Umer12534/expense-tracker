@@ -99,7 +99,7 @@ export default function Navbar() {
                   </span>
                 )}
               </span>
-              <span className="hidden max-w-[120px] truncate text-sm font-medium text-slate-800 sm:block">
+              <span className="hidden truncate text-sm font-medium text-slate-800 sm:block">
                 {user.name}
               </span>
               <ChevronDown

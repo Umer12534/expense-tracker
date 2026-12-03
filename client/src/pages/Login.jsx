@@ -67,7 +67,7 @@ export default function Login() {
   return (
     <div className="grid min-h-screen bg-slate-50 lg:grid-cols-2">
       {/* Brand panel */}
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-900 p-12 text-white lg:flex">
+      <aside className="relative hidden flex-col justify-between overflow-hidden from-emerald-600 via-emerald-700 to-teal-900 p-12 text-white lg:flex">
         {/* soft decoration */}
         <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/10" />
         <div className="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-teal-400/10" />
