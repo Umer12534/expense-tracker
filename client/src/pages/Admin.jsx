@@ -1,12 +1,13 @@
 import { useState } from "react";
+import { Users, Tag, Wallet } from "lucide-react";
 import AdminUsers from "../components/AdminUsers";
 import AdminItems from "../components/AdminItems";
 import AdminBudget from "../components/AdminBudget";
 
 const TABS = [
-  ["users", "Users"],
-  ["items", "Items"],
-  ["budget", "Budget"],
+  ["users", "Users", Users],
+  ["items", "Items", Tag],
+  ["budget", "Budget", Wallet],
 ];
 
 export default function Admin() {
@@ -16,18 +17,20 @@ export default function Admin() {
     <div className="space-y-4">
       <h1 className="text-xl font-semibold text-slate-900">Admin</h1>
 
-      <div className="flex gap-1">
-        {TABS.map(([key, label]) => (
+      <div role="tablist" className="flex gap-2 border-b border-slate-200">
+        {TABS.map(([key, label, Icon]) => (
           <button
             key={key}
+            role="tab"
+            aria-selected={tab === key}
             onClick={() => setTab(key)}
-            className={`rounded-md px-4 py-2 text-sm font-medium ${
+            className={`-mb-px flex items-center gap-2 border-b-2 px-4 py-2 text-sm font-medium transition ${
               tab === key
-                ? "bg-slate-900 text-white"
-                : "border border-slate-300 text-slate-700 hover:bg-slate-50"
+                ? "border-emerald-600 text-emerald-700"
+                : "border-transparent text-slate-500 hover:text-slate-800"
             }`}
           >
-            {label}
+            <Icon size={16} /> {label}
           </button>
         ))}
       </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
+import { Download, Loader2, Plus, X, AlertCircle } from "lucide-react";
 import { deleteExpense, exportCsv, getExpenses } from "../api/expenses";
 import { getItems } from "../api/items";
 import { getSummary } from "../api/totals";
@@ -33,7 +34,7 @@ export default function Expenses() {
         return () => clearTimeout(t);
     }, [search]);
 
-    const { data, isLoading, isError, error } = useQuery({
+    const { data, isLoading, isError, error, isFetching } = useQuery({
         queryKey: ["expenses", filters],
         queryFn: () => getExpenses(filters),
         placeholderData: keepPreviousData,
@@ -51,9 +52,9 @@ export default function Expenses() {
     const remove = useMutation({
         mutationFn: deleteExpense,
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["expenses"] });
-            queryClient.invalidateQueries({ queryKey: ["summary"] });
-            toast.success("Expense deleted");
+        queryClient.invalidateQueries({ queryKey: ["expenses"] });
+        queryClient.invalidateQueries({ queryKey: ["summary"] });
+        toast.success("Expense deleted");
         },
         onError: (err) => setActionError(getErrorMessage(err)),
     });
@@ -88,20 +89,24 @@ export default function Expenses() {
     return (
         <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
             <h1 className="text-xl font-semibold text-slate-900">Expenses</h1>
+            {isFetching && !isLoading && <Loader2 size={16} className="animate-spin text-emerald-600" />}
+            </div>
             <div className="flex gap-2">
             <button
                 onClick={handleExport}
                 disabled={exporting}
-                className="rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+                className="flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
             >
+                {exporting ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}
                 {exporting ? "Exporting..." : "Export CSV"}
             </button>
             <Link
                 to="/add"
-                className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+                className="hidden items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 active:scale-95 sm:flex"
             >
-                Add expense
+                <Plus size={16} /> Add expense
             </Link>
             </div>
         </div>
@@ -117,19 +122,23 @@ export default function Expenses() {
         />
 
         {actionError && (
-            <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{actionError}</p>
+            <div className="flex items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
+            <AlertCircle size={16} />
+            <span className="flex-1">{actionError}</span>
+            <button onClick={() => setActionError("")} aria-label="Dismiss" className="rounded p-1 hover:bg-red-100">
+                <X size={14} />
+            </button>
+            </div>
         )}
 
         {isLoading && <Spinner />}
 
         {isError && (
-            <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
-            {getErrorMessage(error)}
-            </p>
+            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{getErrorMessage(error)}</p>
         )}
 
         {data && (
-            <>
+            <div className={isFetching ? "opacity-70 transition" : "transition"}>
             <ExpenseTable
                 expenses={data.expenses}
                 onEdit={setEditing}
@@ -140,8 +149,17 @@ export default function Expenses() {
                 pagination={data.pagination}
                 onPage={(page) => setFilters((f) => ({ ...f, page }))}
             />
-            </>
+            </div>
         )}
+
+        {/* Floating add button on phones */}
+        <Link
+            to="/add"
+            aria-label="Add expense"
+            className="fixed bottom-5 right-5 z-20 rounded-full bg-emerald-600 p-4 text-white shadow-lg transition hover:bg-emerald-700 active:scale-90 sm:hidden"
+        >
+            <Plus size={24} />
+        </Link>
 
         {editing && (
             <Modal title="Edit expense" onClose={() => setEditing(null)}>

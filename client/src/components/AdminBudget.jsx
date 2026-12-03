@@ -51,14 +51,14 @@ export default function AdminBudget() {
     <div className="w-full max-w-xl space-y-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:rounded-xl sm:p-6">
       <div>
         <p className="text-sm text-slate-500">Current monthly budget</p>
-        <p className="break-words text-2xl font-semibold text-slate-900 sm:text-3xl">
+        <p className=" text-2xl font-semibold text-slate-900 sm:text-3xl">
           {current === null ? "Not set" : formatRs(current)}
         </p>
       </div>
 
       {message.text && (
         <p
-          className={`break-words rounded-md px-3 py-2 text-sm ${
+          className={` rounded-md px-3 py-2 text-sm ${
             message.type === "ok" ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"
           }`}
         >
