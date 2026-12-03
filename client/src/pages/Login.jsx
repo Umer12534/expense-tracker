@@ -33,6 +33,12 @@ const inputClass = (hasError) =>
 const iconClass =
   "pointer-events-none absolute left-4 top-3.5 text-slate-400 transition group-focus-within:text-emerald-600";
 
+// inline gradient: works on every Tailwind version (v3 and v4)
+const brandGradient = {
+  backgroundImage:
+    "linear-gradient(to bottom right, #059669, #047857, #134e4a)",
+};
+
 const POINTS = [
   [Users, "One shared list", "Every entry shows who added it."],
   [BarChart3, "Clear totals", "Daily, weekly and monthly spending."],
@@ -67,7 +73,10 @@ export default function Login() {
   return (
     <div className="grid min-h-screen bg-slate-50 lg:grid-cols-2">
       {/* Brand panel */}
-      <aside className="relative hidden flex-col justify-between overflow-hidden from-emerald-600 via-emerald-700 to-teal-900 p-12 text-white lg:flex">
+      <aside
+        style={brandGradient}
+        className="relative hidden flex-col justify-between overflow-hidden p-12 text-white lg:flex"
+      >
         {/* soft decoration */}
         <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/10" />
         <div className="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-teal-400/10" />
@@ -85,7 +94,7 @@ export default function Login() {
             {POINTS.map(([Icon, title, text]) => (
               <li
                 key={title}
-                className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/15"
+                className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur-sm transition hover:bg-white/15"
               >
                 <span className="rounded-xl bg-white/20 p-2.5">
                   <Icon size={20} />
@@ -200,9 +209,7 @@ export default function Login() {
             disabled={isSubmitting}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white shadow-sm shadow-emerald-600/30 transition hover:bg-emerald-700 hover:shadow-md disabled:opacity-60"
           >
-            {isSubmitting ? (
-              <Loader2 size={16} className="animate-spin" />
-            ) : null}
+            {isSubmitting && <Loader2 size={16} className="animate-spin" />}
             {isSubmitting ? "Logging in..." : "Log in"}
           </button>
 
@@ -217,7 +224,7 @@ export default function Login() {
             className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white py-3 text-sm font-semibold text-slate-700 transition hover:border-emerald-500 hover:text-emerald-700"
           >
             Create a group
-            <ArrowRight size={16} className="transition" />
+            <ArrowRight size={16} />
           </Link>
         </form>
       </main>
