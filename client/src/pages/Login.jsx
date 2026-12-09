@@ -88,7 +88,7 @@ export default function Login() {
 
         <div className="relative">
           <h2 className="max-w-md text-4xl font-bold leading-tight">
-            Know where the household money goes.
+            Know where the household money goes "to test".
           </h2>
           <ul className="mt-10 space-y-4">
             {POINTS.map(([Icon, title, text]) => (
