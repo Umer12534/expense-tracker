@@ -167,7 +167,7 @@ export default function Reports() {
 
       {data && (
         <>
-          <div className="rounded-2xl from-emerald-600 to-teal-700 p-5 text-black shadow-sm">
+          <div className="rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 p-5 text-white shadow-sm">
             <p className="text-sm text-emerald-100">
               {formatDate(data.from)} to {formatDate(data.to)}
             </p>
