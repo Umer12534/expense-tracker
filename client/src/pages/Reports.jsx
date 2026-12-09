@@ -166,56 +166,58 @@ export default function Reports() {
       )}
 
       {data && (
-        <>
-          <div className="rounded-2xl from-emerald-600 to-teal-700 p-5 text-black shadow-sm">
-            <p className="text-sm text-emerald-100">
-              {formatDate(data.from)} to {formatDate(data.to)}
-            </p>
-            <p className="mt-1 text-3xl font-bold">{formatRs(data.total)}</p>
-            <p className="text-xs text-emerald-100">
-              {data.count} {data.count === 1 ? "entry" : "entries"}
-            </p>
-            {unit !== "daily" && (
-              <p className="mt-2 text-xs text-emerald-100">
-                Ranges are extended to full{" "}
-                {unit === "weekly" ? "weeks (Monday to Sunday)" : "months"}.
-              </p>
-            )}
-          </div>
+    <>
+      <div className="rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 p-5 text-white shadow-md">
+        <p className="text-sm font-medium text-white/90">
+          {formatDate(data.from)} to {formatDate(data.to)}
+        </p>
+        <p className="mt-1 text-3xl font-bold text-white drop-shadow-sm">
+          {formatRs(data.total)}
+        </p>
+        <p className="text-xs font-medium text-white/90">
+          {data.count} {data.count === 1 ? "entry" : "entries"}
+        </p>
+        {unit !== "daily" && (
+          <p className="mt-2 text-xs text-white/80">
+            Ranges are extended to full{" "}
+            {unit === "weekly" ? "weeks (Monday to Sunday)" : "months"}.
+          </p>
+        )}
+      </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-            <TotalsChart buckets={data.buckets} unit={unit} />
-          </div>
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <TotalsChart buckets={data.buckets} unit={unit} />
+      </div>
 
-          <div className="max-h-96 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <table className="w-full text-left text-sm">
-              <thead className="sticky top-0 bg-slate-50 text-xs uppercase text-slate-500">
-                <tr>
-                  <th className="px-4 py-3">Period</th>
-                  <th className="px-4 py-3 text-right">Entries</th>
-                  <th className="px-4 py-3 text-right">Total</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {[...data.buckets].reverse().map((b) => (
-                  <tr
-                    key={b.start}
-                    className={`transition hover:bg-emerald-50/60 ${
-                      b.count === 0 ? "text-slate-400" : ""
-                    }`}
-                  >
-                    <td className="px-4 py-2">{periodLabel(b, unit)}</td>
-                    <td className="px-4 py-2 text-right">{b.count}</td>
-                    <td className="whitespace-nowrap px-4 py-2 text-right font-medium">
-                      {formatRs(b.total)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </>
-      )}
+      <div className="max-h-96 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <table className="w-full text-left text-sm text-slate-800">
+          <thead className="sticky top-0 bg-slate-100 text-xs font-semibold uppercase text-slate-600">
+            <tr>
+              <th className="px-4 py-3">Period</th>
+              <th className="px-4 py-3 text-right">Entries</th>
+              <th className="px-4 py-3 text-right">Total</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {[...data.buckets].reverse().map((b) => (
+              <tr
+                key={b.start}
+                className={`transition hover:bg-emerald-50 ${
+                  b.count === 0 ? "text-slate-500" : "text-slate-800"
+                }`}
+              >
+                <td className="px-4 py-2">{periodLabel(b, unit)}</td>
+                <td className="px-4 py-2 text-right">{b.count}</td>
+                <td className="whitespace-nowrap px-4 py-2 text-right font-semibold">
+                  {formatRs(b.total)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+)}
     </div>
   );
 }
